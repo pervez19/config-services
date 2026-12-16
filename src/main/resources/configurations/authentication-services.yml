@@ -33,7 +33,6 @@ spring:
         format_sql: true
 applications:
   jwtConfig:
-    header: Authorization
     expirationDateInMs: 3600000
     refreshExpirationDateInMs: 7200000
     # RS256 signing key (PKCS#8, base64). Only this service holds it.
