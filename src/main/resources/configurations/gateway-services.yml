@@ -44,3 +44,7 @@ management:
     web:
       exposure:
         include: health,info       # do not expose the 'gateway' endpoint: it allows editing routes
+applications:
+  rateLimit:                       # per client IP, per minute (RateLimitFilter)
+    requestsPerMinute: 100         # every endpoint
+    authRequestsPerMinute: 10      # signin, signup, refresh, forgot-password (+confirm), reset-password

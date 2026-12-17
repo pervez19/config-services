@@ -32,6 +32,10 @@ spring:
       hibernate:
         format_sql: true
 applications:
+  rootUrl: http://localhost:3000   # frontend root URL: change it for each environment (UAT, production)
+  passwordReset:
+    # "forgot password" email links here; that frontend page posts the token to /api/v1/auth/forgot-password/confirm
+    url: ${applications.rootUrl}/reset-password?token=
   jwtConfig:
     expirationDateInMs: 3600000
     refreshExpirationDateInMs: 7200000
