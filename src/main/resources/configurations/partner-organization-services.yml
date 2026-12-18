@@ -1,0 +1,32 @@
+eureka:
+  instance:
+    hostname: localhost
+    lease-renewal-interval-in-seconds: 10   # heartbeat (default 30s)
+    lease-expiration-duration-in-seconds: 30 # evict after missed heartbeats (default 90s)
+  client:
+    healthcheck:
+      enabled: true                          # publish actuator health (DB down => DOWN => no traffic)
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+server:
+  port: 8093
+spring:
+  application:
+    name: partner-organization-services
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5432/db-partner-organization
+    username: postgres
+    password: 7f443b89717d5c28ce8a0f19a6f1af7b
+  jpa:
+    open-in-view: false                      # all database work happens inside service methods
+    hibernate:
+      ddl-auto: none                         # schema comes from partner-organization-service/db/*.sql
+    database: postgresql
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: false
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
